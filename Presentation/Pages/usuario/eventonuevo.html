@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Evento • MedGo</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../img/Copia de FC.png" height="50" width="90">
+        </a>
+        <ul class="nav-links">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="events.html">Eventos</a></li>
+            <li><a href="#" class="active-link">Crear Evento</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="container" style="max-width:700px; margin-top:40px;">
+    <h1 class="events-title">Crear un Nuevo Evento</h1>
+    <p class="events-subtitle">Completa los datos y publica tu evento en MedGo</p>
+
+    <form id="formCrearEvento" class="event-form">
+        <label>Título del Evento</label>
+        <input type="text" id="titulo" required>
+
+        <label>Lugar</label>
+        <input type="text" id="lugar" required>
+
+        <label>Fecha</label>
+        <input type="date" id="fecha" required>
+
+        <label>Hora</label>
+        <input type="time" id="hora" required>
+
+        <label>Categoría</label>
+        <select id="categoria" required>
+            <option value="">Seleccionar</option>
+            <option>Conciertos</option>
+            <option>Arte y Cultura</option>
+            <option>Gastronomía</option>
+            <option>Deportes</option>
+            <option>Fiestas</option>
+        </select>
+
+        <label>Descripción</label>
+        <textarea id="descripcion" rows="4" required></textarea>
+
+        <label>Imagen del Evento (URL)</label>
+        <input type="url" id="imagen" required>
+
+        <button type="submit" class="btn-download" style="margin-top:20px;">Publicar Evento</button>
+    </form>
+</section>
+
+<script>
+    document.getElementById("formCrearEvento").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        const evento = {
+            titulo: titulo.value,
+            lugar: lugar.value,
+            fecha: fecha.value,
+            hora: hora.value,
+            categoria: categoria.value,
+            descripcion: descripcion.value,
+            imagen: imagen.value
+        };
+
+        const existentes = JSON.parse(localStorage.getItem("misEventos") || "[]");
+        existentes.push(evento);
+
+        localStorage.setItem("misEventos", JSON.stringify(existentes));
+
+        alert("✅ Evento creado con éxito");
+        window.location.href = "eventosGuardados.html";
+    });
+</script>
+
+</body>
+</html>

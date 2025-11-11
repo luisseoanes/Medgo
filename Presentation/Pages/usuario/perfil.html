@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil | MedGo</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="../../index.html">MedG<span class="logo-star">*</span></a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../usuario/usuario.html">Inicio</a></li>
+        <li><a href="../usuario/perfil.html" class="active">Mi Perfil</a></li>
+        <li><a href="../eventos/mis-eventos.html">Mis Eventos</a></li>
+        <li><a href="../contacto/contacto.html">Contacto</a></li>
+      </ul>
+      <button id="logoutBtn" class="btn-download">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <!-- PERFIL HERO -->
+  <section class="events-hero">
+    <div class="container">
+      <h1 class="events-title">Hola, <span id="nombreUsuario">Usuario</span> 👋</h1>
+      <p class="events-subtitle">Gestiona tu cuenta, revisa tus eventos y sigue explorando <strong>MedGo</strong>.</p>
+
+      <div class="hero-buttons" style="justify-content:center; margin-top:40px;">
+        <button class="btn-primary" id="btnMisEventos">Ver mis eventos</button>
+        <button class="btn-secondary" id="btnExplorar">Explorar más</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PERFIL -->
+  <main class="container" style="padding: 100px 0;">
+    <div class="features-grid">
+      <div class="feature-card">
+        <img src="../../assets/icons/evento-sugerido.svg" alt="Sugerido" style="width:60px; margin-bottom:20px;">
+        <h3>Nuevo evento sugerido</h3>
+        <p>Basado en tus intereses y actividad reciente.</p>
+      </div>
+
+      <div class="feature-card">
+        <img src="../../assets/icons/eventos-proximos.svg" alt="Próximos" style="width:60px; margin-bottom:20px;">
+        <h3>Eventos próximos</h3>
+        <p>3 actividades esta semana listas para ti.</p>
+      </div>
+
+      <div class="feature-card">
+        <img src="../../assets/icons/notificaciones.svg" alt="Notificaciones" style="width:60px; margin-bottom:20px;">
+        <h3>Notificaciones</h3>
+        <p>Tienes nuevos mensajes y recordatorios.</p>
+      </div>
+    </div>
+
+    <section style="margin-top:120px;">
+      <h2 class="section-title" style="font-size:40px;">Tus eventos guardados</h2>
+      <div id="eventosContainer" class="events-grid"></div>
+      <div id="mensajeContainer" class="mensaje-vacio" style="text-align:center; margin-top:40px;"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      © 2025 MedGo. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const token = localStorage.getItem("token");
+      const nombreUsuario = document.getElementById("nombreUsuario");
+      const eventosContainer = document.getElementById("eventosContainer");
+      const mensajeContainer = document.getElementById("mensajeContainer");
+
+      if (!token) {
+        window.location.href = "../autenticacion/login.html";
+        return;
+      }
+
+      // Obtener usuario
+      try {
+        const resUser = await fetch("http://127.0.0.1:8000/users/me", {
+          headers: { Authorization: "Bearer " + token },
+        });
+        if (resUser.ok) {
+          const user = await resUser.json();
+          nombreUsuario.textContent = user.full_name || "Usuario";
+        }
+      } catch (error) {
+        console.error("Error al obtener el usuario:", error);
+      }
+
+      // Obtener eventos favoritos
+      try {
+        const resFav = await fetch("http://127.0.0.1:8000/users/me/favorites", {
+          headers: { Authorization: "Bearer " + token },
+        });
+        if (!resFav.ok) throw new Error("Error al cargar eventos favoritos");
+        const favoritos = await resFav.json();
+
+        if (favoritos.length === 0) {
+          mensajeContainer.innerHTML = `
+            <p>Aún no has guardado eventos.</p>
+            <button class="btn-secondary" onclick="window.location.href='../eventos/explorar.html'">Explorar eventos</button>
+          `;
+          return;
+        }
+
+        favoritos.forEach(evento => {
+          const div = document.createElement("div");
+          div.classList.add("event-card");
+          div.innerHTML = `
+            <img src="../../assets/images/evento-default.jpg" class="event-img" alt="Evento">
+            <div class="event-info">
+              <h3>${evento.title}</h3>
+              <p>${evento.description || "Sin descripción disponible"}</p>
+            </div>
+          `;
+          eventosContainer.appendChild(div);
+        });
+      } catch (error) {
+        mensajeContainer.textContent = "No se pudieron cargar tus eventos.";
+        console.error(error);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("token");
+      window.location.href = "../autenticacion/login.html";
+    });
+
+    document.getElementById("btnMisEventos").addEventListener("click", () => {
+      window.location.href = "../eventos/mis-eventos.html";
+    });
+
+    document.getElementById("btnExplorar").addEventListener("click", () => {
+      window.location.href = "../eventos/explorar.html";
+    });
+  </script>
+
+</body>
+</html>

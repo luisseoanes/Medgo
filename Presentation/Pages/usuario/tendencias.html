@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos • MedGo</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../img/Copia de FC.png" height="50" width="90">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="../index.html#inicio">Inicio</a></li>
+            <li><a href="../Pages/events.html" class="active-link">Eventos</a></li>
+            <li><a href="../index.html#app">App</a></li>
+            <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+
+        <button class="btn-download" onclick="window.location.href='../Pages/autenticacion/login.html'">
+            Iniciar Sesión
+        </button>
+    </div>
+</nav>
+
+<!-- HERO EVENTOS -->
+<section class="events-hero">
+    <div class="container">
+        <h1 class="events-title">Eventos en Medellín</h1>
+        <p class="events-subtitle">Descubre conciertos, festivales, cultura, comida y más</p>
+    </div>
+</section>
+
+<!-- FILTROS -->
+<section class="events-filters">
+    <div class="container filters-grid">
+        <input type="text" class="filter-input" placeholder="Buscar evento, lugar o categoría...">
+
+        <select class="filter-select">
+            <option value="">Categoría</option>
+            <option>Conciertos</option>
+            <option>Arte y Cultura</option>
+            <option>Gastronomía</option>
+            <option>Deportes</option>
+            <option>Fiestas</option>
+        </select>
+
+        <input type="date" class="filter-input">
+    </div>
+</section>
+
+<!-- LISTA DE EVENTOS -->
+<section class="events-list">
+    <div class="container events-grid">
+
+        <!-- CARD 1 -->
+        <div class="event-card">
+            <img src="../img/evento1.jpg" class="event-img">
+            <div class="event-info">
+                <h3>Festival de Flores</h3>
+                <p class="event-location">Plaza Mayor • 3:00 PM</p>
+                <button class="event-btn">Ver Detalles</button>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="event-card">
+            <img src="../img/evento2.jpg" class="event-img">
+            <div class="event-info">
+                <h3>Noche de Salsa</h3>
+                <p class="event-location">El Poblado • 9:00 PM</p>
+                <button class="event-btn">Ver Detalles</button>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="event-card">
+            <img src="../img/evento3.jpg" class="event-img">
+            <div class="event-info">
+                <h3>Food Fest Medellín</h3>
+                <p class="event-location">Parque del Poblado • 12:00 PM</p>
+                <button class="event-btn">Ver Detalles</button>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="event-card">
+            <img src="../img/evento4.jpg" class="event-img">
+            <div class="event-info">
+                <h3>Expo Arte Moderna</h3>
+                <p class="event-location">Museo de Arte Moderno • 6:00 PM</p>
+                <button class="event-btn">Ver Detalles</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <p>© 2025 MedGo. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

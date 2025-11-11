@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+.login-box {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.header {
+    flex: 1;
+    background-color:#ffffff;
+    color: #000000;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.header h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.header p {
+    font-size: 18px;
+    color: #000000;
+    font-weight: 300;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.form-container {
+    flex: 0 0 500px;
+    background-color: #ffffff;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-title {
+    margin-bottom: 40px;
+}
+
+.form-title h2 {
+    font-size: 32px;
+    color: #000000;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.form-title p {
+    color: #666666;
+    font-size: 15px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #000000;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: #000000;
+}
+
+.remember-me label {
+    font-size: 14px;
+    color: #666666;
+    cursor: pointer;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.btn-login:hover {
+    background-color: #2d2d2d;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.recovery-link {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.recovery-link a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.recovery-link a:hover {
+    color: #666666;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 30px 0;
+    color: #999999;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.divider span {
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.register-link {
+    text-align: center;
+}
+
+.register-link p {
+    color: #666666;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #000000;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #666666;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .login-box {
+        flex-direction: column;
+    }
+    
+    .header {
+        flex: none;
+        min-height: 300px;
+        padding: 40px;
+    }
+    
+    .header h1 {
+        font-size: 36px;
+    }
+    
+    .form-container {
+        flex: none;
+        width: 100%;
+        padding: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 30px 20px;
+        min-height: 250px;
+    }
+    
+    .header h1 {
+        font-size: 28px;
+    }
+    
+    .header p {
+        font-size: 16px;
+    }
+    
+    .form-container {
+        padding: 30px 20px;
+    }
+    
+    .form-title h2 {
+        font-size: 26px;
+    }
+}

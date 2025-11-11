@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedGo - Panel del Usuario</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/usuario.css"> <!-- estilos propios opcionales -->
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center">
+        <img src="../../img/Copia de FC.png" height="50" width="90" class="me-2">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="perfil.html">Mi Perfil</a></li>
+        <li><a href="#eventos">Mis Eventos</a></li>
+        <li><a href="../usuario/tendencias.html">tendencias</a></li>
+
+        <li><a href="#contacto">Contacto</a></li>
+
+      </ul>
+      <button class="btn-download" id="logoutBtn">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Hola, <span id="nombreUsuario">Usuario</span> 👋</h1>
+          <p class="hero-subtitle">
+            Bienvenido a tu espacio en <strong>MedGo</strong>.  
+            Aquí podrás ver tus eventos, recomendaciones y próximas actividades en Medellín.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn-primary" onclick="window.location.href='#eventos'">Ver mis eventos</button>
+            <button class="btn-secondary" onclick="window.location.href='../eventos/tendencias.html'">Explorar más</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-card card-1">
+            <div class="card-icon">🎉</div>
+            <div class="card-info">
+              <h4>Nuevo evento sugerido</h4>
+              <p>Basado en tus intereses</p>
+            </div>
+          </div>
+          <div class="floating-card card-2">
+            <div class="card-icon">📅</div>
+            <div class="card-info">
+              <h4>Eventos próximos</h4>
+              <p>3 actividades esta semana</p>
+            </div>
+          </div>
+          <div class="floating-card card-3">
+            <div class="card-icon">💬</div>
+            <div class="card-info">
+              <h4>Notificaciones</h4>
+              <p>Tienes mensajes nuevos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- SECCIÓN EVENTOS -->
+<section id="eventos" class="features">
+  <div class="container">
+    <h2 class="section-title">Tus eventos guardados</h2>
+    <div id="eventosContainer" class="features-grid"></div>
+    <div id="mensajeContainer" class="no-favoritos" style="text-align:center; margin-top:30px;"></div>
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>MedGo</h3>
+          <p>Tu guía personalizada de eventos en Medellín.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Cuenta</h4>
+            <a href="#perfil">Mi Perfil</a>
+            <a href="#">Configuración</a>
+            <a href="#">Cerrar Sesión</a>
+          </div>
+          <div class="footer-column">
+            <h4>Soporte</h4>
+            <a href="#">Ayuda</a>
+            <a href="#">Contacto</a>
+          </div>
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 MedGo. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const token = localStorage.getItem('token'); // asegúrate de guardar "token" al hacer login
+    const nombreUsuario = document.getElementById('nombreUsuario');
+    const eventosContainer = document.getElementById('eventosContainer');
+    const mensajeContainer = document.getElementById('mensajeContainer');
+
+    // --- Verificación de sesión ---
+    if (!token) {
+      window.location.href = '../autenticacion/login.html';
+      return;
+    }
+
+    // --- Cargar nombre del usuario ---
+    try {
+      const responseUser = await fetch('http://127.0.0.1:8000/users/me', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (responseUser.ok) {
+        const user = await responseUser.json();
+        nombreUsuario.textContent = user.full_name;
+      } else {
+        nombreUsuario.textContent = 'Usuario';
+      }
+    } catch (error) {
+      console.error('Error al obtener usuario:', error);
+      nombreUsuario.textContent = 'Usuario';
+    }
+
+    // --- Cargar eventos favoritos ---
+    try {
+      const res = await fetch('http://127.0.0.1:8000/users/me/favorites', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+
+      if (!res.ok) throw new Error('Error al cargar favoritos');
+      const favoritos = await res.json();
+
+      if (favoritos.length === 0) {
+        mensajeContainer.innerHTML = `
+          <p>Aún no has añadido un evento a favoritos.</p>
+          <button class="btn-secondary" onclick="window.location.href='../eventos/tendencias.html'">
+            Explora eventos
+          </button>
+        `;
+        return;
+      }
+
+      // Limpia el contenedor antes de insertar
+      eventosContainer.innerHTML = '';
+
+      favoritos.forEach(evento => {
+        const card = document.createElement('div');
+        card.classList.add('feature-card');
+        card.innerHTML = `
+          <div class="feature-icon">🎟️</div>
+          <h3>${evento.title}</h3>
+          <p>${evento.description || 'Sin descripción'}</p>
+        `;
+        eventosContainer.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error(error);
+      mensajeContainer.innerHTML = `<p>Error al cargar tus eventos guardados. Intenta nuevamente.</p>`;
+    }
+  });
+
+  // --- CERRAR SESIÓN ---
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('nombreUsuario');
+    window.location.href = '../autenticacion/login.html';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Evento • MedGo</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+
+    <style>
+        /* --- ESTILOS EXTRA NECESARIOS --- */
+
+        .event-hero {
+            width: 100%;
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid #1e90ff;
+        }
+
+        .event-details-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .event-title {
+            font-size: 34px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .event-meta {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .event-description {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            margin-bottom: 40px;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-action {
+            padding: 14px 20px;
+            background: #1e90ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: .2s;
+        }
+
+        .btn-action:hover {
+            background: #1473cc;
+        }
+
+        /* --- POPUP MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            width: 330px;
+            border-radius: 16px;
+            text-align: center;
+            animation: pop .25s ease;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-box h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-login {
+            background: #1e90ff;
+            color: white;
+        }
+
+        .btn-register {
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="../../index.html">
+            <img src="../../img/Copia de FC.png" height="50" width="90">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../Pages/events.html" class="active-link">Eventos</a></li>
+            <li><a href="../../index.html#app">App</a></li>
+            <li><a href="../../index.html#contacto">Contacto</a></li>
+        </ul>
+
+        <button class="btn-download" onclick="window.location.href='../Pages/autenticacion/login.html'">
+            Iniciar Sesión
+        </button>
+    </div>
+</nav>
+
+<!-- HERO DEL EVENTO -->
+<div class="event-hero" style="background-image: url('../img/evento1.jpg');"></div>
+
+<!-- CONTENIDO -->
+<div class="event-details-container">
+    <h1 class="event-title">Festival de Flores</h1>
+    <p class="event-meta">📍 Plaza Mayor • 3:00 PM • 29 Marzo 2025</p>
+
+    <div class="event-description">
+        <p>
+            Vive uno de los eventos más importantes de Medellín.  
+            Disfruta de música, desfiles, gastronomía típica y actividades culturales para toda la familia.
+        </p>
+        <p>
+            ¡Un día perfecto para conocer lo mejor de nuestra tradición paisa!
+        </p>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="event-actions">
+        <button class="btn-action" onclick="showModal()">Asistir</button>
+        <button class="btn-action" onclick="showModal()">Guardar Evento</button>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-box">
+        <h2>¡Ups!</h2>
+        <p>Debes iniciar sesión o registrarte para continuar.</p>
+
+        <div class="modal-buttons">
+            <button class="modal-btn btn-login" onclick="window.location.href='../Pages/autenticacion/login.html'">
+                Iniciar Sesión
+            </button>
+
+            <button class="modal-btn btn-register" onclick="window.location.href='../Pages/autenticacion/register.html'">
+                Registrarme
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById("modal");
+
+    function showModal() {
+        modal.style.display = "flex";
+    }
+
+    modal.addEventListener("click", function(e) {
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
